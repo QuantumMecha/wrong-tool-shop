@@ -18,6 +18,8 @@ const Sound = (() => {
     oops() { tone(300, 0, .22, { type: 'sawtooth', vol: .1, to: 210 }); tone(210, .2, .45, { type: 'sawtooth', vol: .1, to: 110 }); },
     tick() { tone(1000, 0, .05, { type: 'square', vol: .04 }); },
     swap() { tone(240, 0, .14, { vol: .14, to: 480 }); },
+    pick() { tone(520, 0, .06, { vol: .08 }); },
+    restock() { tone(180, 0, .1, { vol: .1 }); },
     shut() { [440, 370, 311, 220].forEach((f, i) => tone(f, i * .19, .3, { vol: .15 })); },
   };
 })();

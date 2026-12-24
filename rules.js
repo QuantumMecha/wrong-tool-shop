@@ -16,21 +16,45 @@ function difficulty(sales) {
   const i = HARDER.findIndex(r => r.sales > sales) - 1;
   const a = HARDER[i], b = HARDER[i + 1], t = (sales - a.sales) / (b.sales - a.sales);
   const mix = k => a[k] + (b[k] - a[k]) * t;
-  return { sales, asks: mix('asks'), secs: mix('secs'), right: mix('right'), riddles: a.riddles && mix('riddles'), nots: a.nots && mix('nots'), swaps: a.swaps && mix('swaps'), shelf: a.shelf, clear: a.clear, fancy: a.fancy };
+  const from0 = k => a[k] && mix(k); // stays at 0 until its row is reached
+  return { sales, gap: mix('gap'), secs: mix('secs'), restock: mix('restock'), asks: mix('asks'), right: mix('right'), riddles: from0('riddles'), nots: from0('nots'), crowd: a.crowd, shelf: a.shelf, clear: a.clear, fancy: a.fancy };
+}
+
+/* How many of these shoppers could be served at the same time, with one item each? */
+function canServe(requests, items) {
+  const taken = new Map();
+  const place = (c, seen) => items.some(i => {
+    if (seen.has(i) || !isWrongEnough(i, requests[c])) return false;
+    seen.add(i);
+    if (taken.has(i) && !place(taken.get(i), seen)) return false;
+    taken.set(i, c);
+    return true;
+  });
+  return requests.filter((_, c) => place(c, new Set())).length;
 }
 
 /* Choose a new item to stock: not on the shelf, not just sold, and leaning
-   towards colours and shapes the shelf is short of. */
-function newStock(shelf, recent, fancy) {
+   towards colours and shapes the shelf is short of. If a waiting shopper has
+   nothing left to buy, the new item is one that suits them. */
+function newStock(shelf, recent, fancy, waiting = []) {
   const here = shelf.filter(Boolean);
   let pool = ITEMS.filter(i => i.extras.length <= fancy && !here.includes(i) && !recent.includes(i.id));
   if (!pool.length) pool = ITEMS.filter(i => !here.includes(i));
+  const now = canServe(waiting, here);
+  if (now < waiting.length) {
+    const suits = i => canServe(waiting, [...here, i]) > now;
+    const helpful = pool.some(suits) ? pool.filter(suits) : ITEMS.filter(i => !here.includes(i) && suits(i));
+    if (helpful.length) pool = helpful;
+  }
   const crowd = i => here.filter(h => h.colour === i.colour).length * 2 + here.filter(h => h.shape === i.shape).length + (i.extras.length < fancy - 1 ? 1 : 0);
   return pool.map(i => ({ i, s: crowd(i) + Math.random() * 3 })).sort((x, y) => x.s - y.s)[0].i;
 }
 
-function makeRequest(shelf, d, { firstNot = false, previous = '' } = {}) {
+/* A new shopper's wants. There must be enough on the shelf to serve them AND
+   everyone already waiting, or this gives back null and they wait outside. */
+function makeRequest(shelf, d, { firstNot = false, previous = '', waiting = [] } = {}) {
   const items = shelf.filter(Boolean);
+  const already = canServe(waiting, items);
   const target = Math.max(1, Math.round(items.length * d.right));
   const open = Object.keys(WANTS).filter(t => WANTS[t].kind !== 'extra' || EXTRAS_START[t] <= d.sales);
   const count = firstNot ? 1 : Math.max(1, Math.floor(d.asks) + (Math.random() < d.asks % 1 ? 1 : 0));
@@ -58,14 +82,12 @@ function makeRequest(shelf, d, { firstNot = false, previous = '' } = {}) {
     if (!wants.every(w => items.some(i => pleases(i, w)))) continue;
     const key = wants.map(w => w.trait + w.not).sort().join();
     if (key === previous) continue;
+    if (canServe([...waiting, wants], items) <= already) continue;
     const score = Math.abs(right - target) + (count - n) * .5;
     if (!best || score < best.score) best = { score, wants, key, right };
     if (score === 0) break;
   }
-  if (!best) { // Always solvable: ask for the colour of one thing, sell another.
-    const a = pickOne(items);
-    best = { wants: [{ trait: a.colour, not: false }], key: a.colour + 'false' };
-  }
+  if (!best) return null;
 
   const order = { colour: 0, shape: 1, extra: 2 };
   best.wants.sort((a, b) => order[WANTS[a.trait].kind] - order[WANTS[b.trait].kind]);

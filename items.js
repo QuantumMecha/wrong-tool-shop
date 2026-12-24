@@ -70,28 +70,28 @@ const ITEMS = [
    not:     the backwards way (customer does NOT want it, so you must give it)
    riddles: the sneaky ways to ask, used later in the game                    */
 const WANTS = {
-  red:      { kind: 'colour', say: 'red',            not: 'NOT red',      riddles: ['the colour of a tomato', 'the colour of a fire engine'] },
-  orange:   { kind: 'colour', say: 'orange',         not: 'NOT orange',   riddles: ['the colour of a carrot', 'the colour of a basketball'] },
-  yellow:   { kind: 'colour', say: 'yellow',         not: 'NOT yellow',   riddles: ['the colour of a banana', 'the colour of custard'] },
-  green:    { kind: 'colour', say: 'green',          not: 'NOT green',    riddles: ['the colour of a frog', 'the colour of peas'] },
-  blue:     { kind: 'colour', say: 'blue',           not: 'NOT blue',     riddles: ['the colour of the sky', 'the colour of jeans'] },
-  purple:   { kind: 'colour', say: 'purple',         not: 'NOT purple',   riddles: ['the colour of an eggplant', 'the colour of lavender'] },
+  red:      { kind: 'colour', say: 'red',            not: 'NOT red',      riddles: ['tomato coloured', 'fire engine coloured'] },
+  orange:   { kind: 'colour', say: 'orange',         not: 'NOT orange',   riddles: ['carrot coloured', 'basketball coloured'] },
+  yellow:   { kind: 'colour', say: 'yellow',         not: 'NOT yellow',   riddles: ['banana coloured', 'custard coloured'] },
+  green:    { kind: 'colour', say: 'green',          not: 'NOT green',    riddles: ['frog coloured', 'pea coloured'] },
+  blue:     { kind: 'colour', say: 'blue',           not: 'NOT blue',     riddles: ['sky coloured', 'jeans coloured'] },
+  purple:   { kind: 'colour', say: 'purple',         not: 'NOT purple',   riddles: ['eggplant coloured', 'lavender coloured'] },
 
-  round:    { kind: 'shape',  say: 'round',          not: 'NOT round',    riddles: ['shaped like a coin', 'shaped like a pancake'] },
-  square:   { kind: 'shape',  say: 'square',         not: 'NOT square',   riddles: ['shaped like toast', 'shaped like a dice'] },
-  triangle: { kind: 'shape',  say: 'triangular',     not: 'NOT triangular', riddles: ['shaped like a pizza slice', 'with three corners'] },
-  long:     { kind: 'shape',  say: 'long',           not: 'NOT long',     riddles: ['shaped like a sausage', 'shaped like a snake'] },
+  round:    { kind: 'shape',  say: 'round',          not: 'NOT round',    riddles: ['coin shaped', 'pancake shaped'] },
+  square:   { kind: 'shape',  say: 'square',         not: 'NOT square',   riddles: ['toast shaped', 'dice shaped'] },
+  triangle: { kind: 'shape',  say: 'triangular',     not: 'NOT triangular', riddles: ['pizza slice shaped', 'with three corners'] },
+  long:     { kind: 'shape',  say: 'long',           not: 'NOT long',     riddles: ['sausage shaped', 'snake shaped'] },
 
-  wheels:   { kind: 'extra',  say: 'with wheels',    not: 'with NO wheels', riddles: ['with tyres', 'that could get a flat tyre'] },
-  noisy:    { kind: 'extra',  say: 'noisy',          not: 'NOT noisy',    riddles: ['that would wake a baby', 'I can hear from outside'] },
+  wheels:   { kind: 'extra',  say: 'with wheels',    not: 'with NO wheels', riddles: ['with tyres', 'that could get a flat'] },
+  noisy:    { kind: 'extra',  say: 'noisy',          not: 'NOT noisy',    riddles: ['that wakes babies', 'heard from outside'] },
   spiky:    { kind: 'extra',  say: 'spiky',          not: 'NOT spiky',    riddles: ['that pops balloons', 'that hurts to hug'] },
-  eyes:     { kind: 'extra',  say: 'with eyes',      not: 'with NO eyes', riddles: ['that stares at me', 'that could wear glasses'] },
-  stripy:   { kind: 'extra',  say: 'stripy',         not: 'NOT stripy',   riddles: ['dressed like a zebra', 'dressed like a bumblebee'] },
-  fluffy:   { kind: 'extra',  say: 'fluffy',         not: 'NOT fluffy',   riddles: ['that needs a hairbrush', 'that sheds on the couch'] },
-  glows:    { kind: 'extra',  say: 'that glows',     not: 'NOT glowing',  riddles: ['I can find in the dark', 'to use as a night light'] },
-  wings:    { kind: 'extra',  say: 'with wings',     not: 'with NO wings', riddles: ['that flaps', 'that might fly away'] },
-  smelly:   { kind: 'extra',  say: 'smelly',         not: 'NOT smelly',   riddles: ['that makes my nose cry', 'that needs a bath'] },
-  spring:   { kind: 'extra',  say: 'with a spring',  not: 'with NO spring', riddles: ['that goes boing', 'that bounces on a coil'] },
+  eyes:     { kind: 'extra',  say: 'with eyes',      not: 'with NO eyes', riddles: ['that stares at me', 'that needs glasses'] },
+  stripy:   { kind: 'extra',  say: 'stripy',         not: 'NOT stripy',   riddles: ['zebra style', 'bee style'] },
+  fluffy:   { kind: 'extra',  say: 'fluffy',         not: 'NOT fluffy',   riddles: ['that needs a brush', 'that sheds hair'] },
+  glows:    { kind: 'extra',  say: 'that glows',     not: 'NOT glowing',  riddles: ['to use as a night light', 'seen in the dark'] },
+  wings:    { kind: 'extra',  say: 'with wings',     not: 'with NO wings', riddles: ['that flaps', 'that might fly off'] },
+  smelly:   { kind: 'extra',  say: 'smelly',         not: 'NOT smelly',   riddles: ['that needs a bath', 'that makes noses cry'] },
+  spring:   { kind: 'extra',  say: 'with a spring',  not: 'with NO spring', riddles: ['that goes boing', 'that jumps on a coil'] },
 };
 
 /* ---------- QUIPS ----------
@@ -107,28 +107,30 @@ const QUIPS = {
 
 /* ---------- WHEN CUSTOMERS START ASKING FOR EACH EXTRA ----------
    (number of sales) */
-const EXTRAS_START = { wheels: 2, noisy: 2, spiky: 3, eyes: 4, stripy: 5, fluffy: 6, glows: 7, wings: 8, smelly: 9, spring: 10 };
+const EXTRAS_START = { wheels: 2, noisy: 2, spiky: 4, eyes: 5, stripy: 6, fluffy: 7, glows: 8, wings: 9, smelly: 10, spring: 11 };
 
 /* ---------- HOW IT GETS HARDER ----------
    The game slides smoothly between these rows, so there are no levels.
-   asks:    how many things a customer wants, on average
-   secs:    how long they wait
-   shelf:   items on the shelf (6, 9 or 12)
+   crowd:   most shoppers in the shop at once (up to 3)
+   gap:     seconds between shoppers walking in
+   secs:    how long each shopper waits
+   restock: seconds before a sold item's spot is filled again
+   shelf:   spots on the shelf (6 or 9)
+   asks:    how many things a shopper wants, on average (up to 3)
    right:   share of the shelf that is a right answer (0.5 = half)
    riddles: chance each want is said in the sneaky way
-   nots:    chance a customer throws in a NOT
-   swaps:   chance an item changes while you are choosing
-   clear:   the oldest item is thrown out every this many sales
+   nots:    chance a shopper throws in a NOT
+   clear:   the oldest item is swapped for a new one every this many sales
    fancy:   the most extras a new item can have                       */
 const HARDER = [
-  { sales: 0,   asks: 1,   secs: 7.5, shelf: 6,  right: .75, riddles: 0,   nots: 0,   swaps: 0,  clear: 6, fancy: 1 },
-  { sales: 3,   asks: 1.4, secs: 7,   shelf: 6,  right: .6,  riddles: 0,   nots: 0,   swaps: 0,  clear: 5, fancy: 1 },
-  { sales: 6,   asks: 2,   secs: 6.4, shelf: 9,  right: .5,  riddles: 0,   nots: 0,   swaps: 0,  clear: 4, fancy: 2 },
-  { sales: 11,  asks: 2.5, secs: 5.8, shelf: 9,  right: .4,  riddles: .25, nots: 0,   swaps: 0,  clear: 3, fancy: 3 },
-  { sales: 16,  asks: 3,   secs: 5.2, shelf: 12, right: .32, riddles: .3,  nots: .25, swaps: 0,  clear: 3, fancy: 3 },
-  { sales: 26,  asks: 3.5, secs: 4.2, shelf: 12, right: .2,  riddles: .35, nots: .35, swaps: .4, clear: 2, fancy: 3 },
-  { sales: 40,  asks: 4.4, secs: 3.2, shelf: 12, right: .1,  riddles: .4,  nots: .45, swaps: .6, clear: 1, fancy: 3 },
-  { sales: 65,  asks: 5,   secs: 2.2, shelf: 12, right: .08, riddles: .5,  nots: .5,  swaps: .8, clear: 1, fancy: 3 },
+  { sales: 0,  crowd: 1, gap: .4,  secs: 8,   restock: 3,   shelf: 6, asks: 1,   right: .7,  riddles: 0,   nots: 0,   clear: 6, fancy: 1 },
+  { sales: 3,  crowd: 2, gap: 1.8, secs: 10,  restock: 4,   shelf: 6, asks: 1.2, right: .6,  riddles: 0,   nots: 0,   clear: 5, fancy: 1 },
+  { sales: 8,  crowd: 2, gap: 1.2, secs: 9.5, restock: 5.5, shelf: 9, asks: 1.6, right: .5,  riddles: 0,   nots: 0,   clear: 4, fancy: 2 },
+  { sales: 13, crowd: 3, gap: 1.2, secs: 10,  restock: 6.5, shelf: 9, asks: 2,   right: .45, riddles: .2,  nots: 0,   clear: 4, fancy: 3 },
+  { sales: 20, crowd: 3, gap: .9,  secs: 9,   restock: 7.5, shelf: 9, asks: 2.3, right: .4,  riddles: .3,  nots: .2,  clear: 3, fancy: 3 },
+  { sales: 32, crowd: 3, gap: .6,  secs: 7.5, restock: 8,   shelf: 9, asks: 2.7, right: .3,  riddles: .35, nots: .3,  clear: 3, fancy: 3 },
+  { sales: 48, crowd: 3, gap: .4,  secs: 6,   restock: 8,   shelf: 9, asks: 3,   right: .2,  riddles: .4,  nots: .4,  clear: 2, fancy: 3 },
+  { sales: 75, crowd: 3, gap: .2,  secs: 4,   restock: 8,   shelf: 9, asks: 3,   right: .15, riddles: .5,  nots: .5,  clear: 2, fancy: 3 },
 ];
 
 const STRIKES_ALLOWED = 3;

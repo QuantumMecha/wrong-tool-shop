@@ -147,7 +147,7 @@ function drawCustomer() {
     baffled: `<g fill="#fff" stroke="${INK}" stroke-width="3.5">${circle(82, y - 3, 11)}${circle(118, y - 3, 8)}</g>` + dot(83, y - 2, 4) + dot(118, y - 2, 3) + lines(`M68 ${y - 24} Q82 ${y - 32} 94 ${y - 22} M108 ${y - 17} H130`, 5) + lines(`M88 ${y + 36} q6 -6 12 0 t12 0`, 4.5),
   };
   const nose = lines(`M100 ${y + 4} q${6 + rand(8)} 10 -2 12`, 4);
-  return `<svg class="customer" viewBox="0 0 200 230" data-mood="wait" aria-hidden="true">${long}
+  return `<svg class="customer" viewBox="0 0 200 230" preserveAspectRatio="xMidYMax meet" data-mood="wait" aria-hidden="true">${long}
     ${f(shape(`M8 232 Q8 ${y + h + 26} 62 ${y + h + 18} H138 Q192 ${y + h + 26} 192 232 Z`), coat)}${f(shape(`M84 ${y + h - 16} V${y + h + 22} Q100 ${y + h + 36} 116 ${y + h + 22} V${y + h - 16} Z`), skin)}
     ${f(circle(100 - w - 1, y + 4, 9) + circle(100 + w + 1, y + 4, 9), skin)}${f(box(100 - w, top, w * 2, h * 2, Math.min(w, 36 + rand(14))), skin)}
     ${pickOne(styles)()}${nose}${Object.entries(face).map(([k, s]) => `<g class="face ${k}">${s}</g>`).join('')}${extra}</svg>`;

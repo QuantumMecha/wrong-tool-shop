@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stock list: Wrong Tool Shop</title>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body class="stock">
 <header>
@@ -18,9 +18,9 @@
   <section><h2>Silly things they say after buying</h2><p id="quips"></p></section>
   <section><h2>How it gets harder</h2><div class="scroll"><table id="harder"></table></div></section>
 </main>
-<script src="items.js?v=2"></script>
-<script src="rules.js?v=2"></script>
-<script src="art.js?v=2"></script>
+<script src="items.js?v=3"></script>
+<script src="rules.js?v=3"></script>
+<script src="art.js?v=3"></script>
 <script>
 const row = (cells, tag = 'td') => `<tr>${cells.map(c => `<${tag}>${c}</${tag}>`).join('')}</tr>`;
 const label = t => WANTS[t].say.replace(/^(with an?|with|that) /, '');
@@ -28,7 +28,8 @@ document.getElementById('items').innerHTML = ITEMS.map(i => `<article><div class
 document.getElementById('wants').innerHTML = row(['Plain', 'Backwards', 'Sneaky', 'First asked', 'Items with it'], 'th') + Object.entries(WANTS).map(([t, w]) => row([w.say, w.not, w.riddles.join('<br>'), EXTRAS_START[t] ? `${EXTRAS_START[t]} sales` : 'start', ITEMS.filter(i => has(i, t)).length])).join('');
 document.getElementById('quips').innerHTML = Object.values(QUIPS).flat().map(q => `“${q}”`).join(' &nbsp; ');
 const pc = x => Math.round(x * 100) + '%';
-document.getElementById('harder').innerHTML = row(['Sales', 'Things asked for', 'Seconds', 'Shelf', 'Right answers', 'Sneaky wording', 'NOT requests', 'Swaps mid-choice', 'Try it'], 'th') + HARDER.map(h => row([h.sales, h.asks, h.secs, h.shelf, 'about ' + Math.max(1, Math.round(h.shelf * h.right)), pc(h.riddles), pc(h.nots), pc(h.swaps), `<a href="index.html?sales=${h.sales}">Start here</a>`])).join('');
+const s1 = x => +x.toFixed(1) + 's';
+document.getElementById('harder').innerHTML = row(['Sales', 'Shoppers at once', 'Next one comes in after', 'Each waits', 'Sold item is back in', 'Shelf spots', 'Things asked for', 'Right answers', 'Sneaky wording', 'NOT requests', 'Try it'], 'th') + HARDER.map(h => row([h.sales, h.crowd, s1(h.gap), s1(h.secs), s1(h.restock), h.shelf, h.asks, 'about ' + pc(h.right), pc(h.riddles), pc(h.nots), `<a href="index.html?sales=${h.sales}">Start here</a>`])).join('');
 </script>
 </body>
 </html>

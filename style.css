@@ -22,7 +22,7 @@ button:focus-visible, a:focus-visible { outline: 4px solid #fff; outline-offset:
 
 #shop {
   position: fixed; inset: 0; margin: auto; max-width: 480px; overflow: hidden;
-  display: grid; grid-template-rows: auto minmax(0, 37fr) auto minmax(0, 54fr);
+  display: grid; grid-template-rows: auto minmax(0, 47fr) minmax(0, 53fr);
   background: var(--board); user-select: none; -webkit-user-select: none;
 }
 
@@ -44,71 +44,76 @@ button:focus-visible, a:focus-visible { outline: 4px solid #fff; outline-offset:
 .strikes i { width: 28px; height: 28px; border-radius: 6px; border: 3px solid #6b777d; display: grid; place-items: center; font: 19px/1 'Bowlby One', Impact, sans-serif; color: transparent; }
 .strikes i.on { background: var(--stop); border-color: #fff; color: #fff; animation: slam .35s; }
 
-/* ---- street and customer ---- */
-.street { position: relative; overflow: hidden; background: var(--sky); transition: background 3s; }
-.town { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* ---- street and shoppers ---- */
+.street { --counter: 34px; position: relative; overflow: hidden; background: var(--sky); transition: background 3s; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 0 4px; }
+.town { position: absolute; inset: 0 0 var(--counter); width: 100%; height: calc(100% - var(--counter)); }
 .town .far { fill: var(--far); transition: fill 3s; }
 .town .win { fill: var(--window); transition: fill 3s; }
-#person { position: absolute; left: -2%; bottom: -6px; height: 78%; aspect-ratio: 200 / 230; max-width: 46%; display: flex; align-items: end; }
-.customer { display: block; width: 100%; max-height: 100%; }
+.counter { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: var(--counter); background: var(--wood); border-block: 3.5px solid var(--ink); }
+
+.spot { position: relative; border: 0; background: none; padding: 24px 3px var(--counter); min-width: 0; min-height: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; text-align: left; cursor: pointer; }
+.person { flex: 0 1 46%; min-height: 60px; display: flex; justify-content: center; margin-bottom: -5px; position: relative; z-index: 1; }
+.customer { display: block; height: 100%; max-width: 100%; }
 .customer .face { display: none; }
 .customer[data-mood=wait] .wait, .customer[data-mood=cross] .cross, .customer[data-mood=happy] .happy, .customer[data-mood=baffled] .baffled { display: inline; }
 .customer[data-mood=cross] { animation: fidget .28s infinite alternate; }
 .customer[data-mood=happy] { animation: hop .32s infinite alternate ease-out; }
 
-#bubble {
-  position: absolute; right: 12px; top: 30px; width: 57%; min-height: 34%; max-height: calc(100% - 40px);
-  background: var(--paper); border: 3.5px solid var(--ink); border-radius: 18px; padding: 9px 12px 11px;
-  display: flex; flex-direction: column; justify-content: center; gap: 4px;
-  transform-origin: 0 80%; visibility: hidden;
-}
-#bubble.show { visibility: visible; animation: speak .16s ease-out; }
-#bubble::after {
-  content: ''; position: absolute; left: -17px; bottom: 26px; width: 20px; height: 22px; background: var(--paper);
-  clip-path: polygon(100% 0, 0 78%, 100% 100%);
-}
-#bubble::before {
-  content: ''; position: absolute; left: -26px; bottom: 20px; width: 26px; height: 33px; background: var(--ink);
-  clip-path: polygon(100% 0, 0 79%, 100% 100%);
-}
-#bubble p { font-size: 15px; line-height: 1.15; font-weight: 500; color: #4c575c; }
-#bubble .quip { font-size: 21px; font-weight: 700; color: var(--ink); text-wrap: balance; }
-#bubble ul { list-style: none; padding: 0; display: grid; gap: var(--gap, 6px); }
-#bubble li { display: flex; align-items: center; gap: 9px; font-size: var(--size, 25px); line-height: 1.02; font-weight: 800; }
-#bubble .icon { flex: none; width: var(--icon, 38px); height: var(--icon, 38px); }
-#bubble .icon text { font-family: 'Bowlby One', Impact, sans-serif; }
-#bubble b { color: var(--stop); font-weight: 900; }
-#bubble[data-wants='1'] { --size: 32px; --icon: 56px; }
-#bubble[data-wants='2'] { --size: 25px; --icon: 42px; }
-#bubble[data-wants='3'] { --size: 21px; --icon: 33px; }
-#bubble[data-wants='4'] { --size: 18px; --icon: 27px; --gap: 5px; }
-#bubble[data-wants='5'] { --size: 16.5px; --icon: 22px; --gap: 3px; }
-#bubble li.got { background: #ffe1e1; box-shadow: 0 0 0 4px #ffe1e1; border-radius: 4px; }
-#bubble li.fine { opacity: .35; }
+.time { position: absolute; z-index: 3; left: 8px; right: 8px; bottom: 9px; height: 16px; border: 3px solid var(--ink); border-radius: 8px; background: var(--wood-dark); overflow: hidden; visibility: hidden; }
+.time i { display: block; height: 100%; background: #fff; transform-origin: 0 50%; }
+.asking .time { visibility: visible; }
+.low .time i { background: var(--stop); }
 
-#stamp {
-  position: absolute; left: 50%; bottom: 8px; padding: 5px 14px 6px; width: max-content; max-width: 92%; text-align: center; z-index: 3;
-  font: 21px/1.1 'Bowlby One', Impact, sans-serif; color: #fff; background: var(--stop); border: 3.5px solid #fff; border-radius: 8px;
-  transform: translateX(-50%) rotate(-3deg); visibility: hidden;
+.bubble {
+  position: relative; z-index: 3; flex: none; margin-bottom: 9px; background: var(--paper); border: 3.5px solid var(--ink); border-radius: 15px; padding: 8px 7px 9px;
+  transform-origin: 50% 100%; visibility: hidden;
 }
+.bubble.show { visibility: visible; animation: speak .16s ease-out; }
+.bubble::before, .bubble::after { content: ''; position: absolute; left: 50%; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.bubble::before { top: 100%; width: 26px; height: 15px; margin-left: -13px; background: var(--ink); }
+.bubble::after { top: calc(100% - 1px); width: 17px; height: 10px; margin-left: -8.5px; background: var(--paper); }
+.bubble p { display: none; font-size: 15px; line-height: 1.15; font-weight: 500; color: #4c575c; }
+.bubble .quip { display: block; font-size: var(--quip, 15px); line-height: 1.1; font-weight: 700; color: var(--ink); text-wrap: balance; text-align: center; }
+.bubble ul { list-style: none; padding: 0; display: grid; gap: var(--gap, 6px); }
+.bubble li { display: flex; align-items: center; gap: 6px; font-size: var(--size, 15.5px); line-height: 1; font-weight: 800; }
+.bubble li span { min-width: 0; }
+.bubble .icon { flex: none; width: var(--icon, 29px); height: var(--icon, 29px); }
+.bubble .icon text { font-family: 'Bowlby One', Impact, sans-serif; }
+.bubble b { color: var(--stop); font-weight: 900; }
+[data-spots='3'] .bubble { --size: min(14.8px, 3.75vw); --icon: min(25px, 6.2vw); --gap: 7px; padding-inline: 5px; }
+[data-spots='3'] .bubble li { gap: 5px; }
+.bubble li.got { background: #ffd3d3; box-shadow: 0 0 0 3px #ffd3d3; border-radius: 3px; }
+.bubble li.fine { opacity: .35; }
+
+[data-spots='2'] .bubble { --size: min(20px, 5vw); --icon: min(36px, 9vw); --quip: 19px; padding: 9px 10px 10px; margin-inline: 4px; }
+[data-spots='2'] .bubble[data-wants='1'] { --size: min(22px, 5.4vw); --icon: min(42px, 10vw); }
+/* One shopper: they stand on the left with a big bubble beside them. */
+[data-spots='1'] .person { position: absolute; left: 1%; bottom: var(--counter); height: 72%; width: 40%; }
+[data-spots='1'] .bubble { --size: min(31px, 7.2vw); --icon: min(54px, 13vw); --quip: 22px; position: absolute; right: 8px; top: 34px; width: 57%; min-height: 40%; padding: 9px 12px 11px; border-radius: 18px; display: flex; flex-direction: column; justify-content: center; gap: 6px; transform-origin: 0 80%; }
+[data-spots='1'] .bubble p { display: block; }
+[data-spots='1'] .bubble::before { left: -26px; top: auto; bottom: 20px; width: 26px; height: 33px; margin: 0; clip-path: polygon(100% 0, 0 79%, 100% 100%); }
+[data-spots='1'] .bubble::after { left: -17px; top: auto; bottom: 26px; width: 20px; height: 22px; margin: 0; clip-path: polygon(100% 0, 0 78%, 100% 100%); }
+
+/* Holding an item: every shopper who can take it lights up. */
+[data-picking=item] .asking .bubble { outline: 4px solid #fff; animation: ready .4s infinite alternate ease-in-out; }
+.spot.picked .bubble, .spot.over .bubble { outline: 5px solid #ffe95c !important; }
+.spot.over .customer { transform: scale(1.06); transform-origin: 50% 100%; }
+
+.tag, #stamp { font-family: 'Bowlby One', Impact, sans-serif; color: #fff; background: var(--stop); border: 3px solid #fff; border-radius: 8px; text-align: center; visibility: hidden; }
+.tag { position: absolute; z-index: 4; left: 50%; bottom: 1px; transform: translateX(-50%) rotate(-3deg); padding: 5px 7px 6px; font-size: min(14.5px, 3.7vw); line-height: 1.05; white-space: nowrap; }
+.tag.show { visibility: visible; animation: slam .3s; }
+#stamp { position: absolute; z-index: 5; left: 50%; bottom: 5px; padding: 5px 13px 6px; width: max-content; max-width: 94%; font-size: 17px; line-height: 1.1; transform: translateX(-50%) rotate(-2deg); pointer-events: none; }
 #stamp.show { visibility: visible; animation: slam .3s; }
-#stamp.good { background: var(--ink); font-size: 17px; }
-#paid { position: absolute; right: 16px; bottom: 16%; z-index: 4; font: 27px/1 'Bowlby One', Impact, sans-serif; color: #fff; -webkit-text-stroke: 7px var(--ink); stroke-linejoin: round; paint-order: stroke fill; opacity: 0; }
-#paid small { font-size: 18px; }
-#paid.show { animation: rise 1s ease-out; }
-
-/* ---- counter with the clock on it ---- */
-.counter { position: relative; z-index: 3; background: var(--wood); border-block: 3.5px solid var(--ink); padding: 7px 14px; }
-#time { height: 15px; border: 3px solid var(--ink); border-radius: 8px; background: var(--wood-dark); overflow: hidden; }
-#time i { display: block; height: 100%; background: #fff; transform-origin: 0 50%; }
-#time.low i { background: var(--stop); }
+#stamp.good { background: var(--ink); }
+.paid { position: absolute; left: 0; right: 0; text-align: center; bottom: 4px; z-index: 4; font: 27px/1 'Bowlby One', Impact, sans-serif; color: #fff; -webkit-text-stroke: 7px var(--ink); paint-order: stroke fill; opacity: 0; pointer-events: none; }
+.paid.show { animation: rise 1s ease-out; }
 
 /* ---- shelf ---- */
 .shelf {
   display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: minmax(0, 1fr); padding-bottom: env(safe-area-inset-bottom);
   background: radial-gradient(circle, var(--board-dark) 0 2px, transparent 2.5px) 0 0 / 20px 20px var(--board);
 }
-.slot { position: relative; border: 0; padding: 5px 4px 8px; background: none; cursor: pointer; min-width: 0; min-height: 0; }
+.slot { position: relative; border: 0; padding: 5px 4px 8px; background: none; cursor: pointer; min-width: 0; min-height: 0; touch-action: none; }
 .slot::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 11px; background: var(--wood); border-block: 3px solid var(--ink); }
 .item { display: block; width: 100%; height: 100%; overflow: visible; position: relative; z-index: 1; transition: transform .1s; }
 .slot:active .item { transform: scale(.9); }
@@ -116,12 +121,14 @@ button:focus-visible, a:focus-visible { outline: 4px solid #fff; outline-offset:
 .halo [fill=none], .halo [fill=none] * { fill: none !important; }
 .slot.in .item { animation: drop .34s cubic-bezier(.3, 1.4, .6, 1); }
 .slot.out .item { animation: fall .26s ease-in forwards; }
-.slot.empty > * { visibility: hidden; }
+.slot.held .item { opacity: .25; }
+.slot.picked .item { transform: translateY(-6px) scale(1.06); }
+.slot.picked::before { content: ''; position: absolute; inset: 3px 4px 13px; border-radius: 12px; border: 5px solid #ffe95c; background: #ffe95c33; }
+.clock { display: block; width: 100%; height: 100%; padding: 14% 0; }
+.clock circle { fill: var(--board-dark); stroke: #55686f; stroke-width: 9; }
+.clock .left { fill: none; stroke: #fff; stroke-dasharray: 1; }
+.clock text { font: 40px 'Bowlby One', Impact, sans-serif; fill: #fff; text-anchor: middle; dominant-baseline: central; }
 .slot .new { position: absolute; z-index: 2; left: 6px; top: 7px; padding: 2px 6px 3px; border-radius: 5px; background: var(--ink); color: #fff; font: 800 12px/1.1 Gabarito, sans-serif; transform: rotate(-8deg); pointer-events: none; }
-#shop[data-phase=oops] .slot:not(.right, .wrong) .item { opacity: .25; }
-.slot.right::before, .slot.wrong::before { content: ''; position: absolute; inset: 3px 4px 13px; border-radius: 12px; border: 5px solid #fff; background: #ffffff24; }
-.slot.wrong::before { border-color: var(--stop); background: #d4202f55; }
-.slot.wrong .item { animation: fidget .1s 5 alternate; }
 .flying { position: fixed; z-index: 20; pointer-events: none; }
 
 .flap { animation: flap .32s infinite alternate ease-in-out; }
@@ -158,6 +165,7 @@ button:focus-visible, a:focus-visible { outline: 4px solid #fff; outline-offset:
 @keyframes fall { to { transform: translateY(70px) rotate(24deg); opacity: 0; } }
 @keyframes fidget { from { transform: translateX(-2px); } to { transform: translateX(2px); } }
 @keyframes hop { to { transform: translateY(-9px); } }
+@keyframes ready { to { transform: translateY(-4px); } }
 @keyframes flap { to { transform: rotate(24deg); } }
 @keyframes flapr { to { transform: rotate(-24deg); } }
 @keyframes bob { from { transform: translateY(2.5px); } to { transform: translateY(-2.5px); } }
@@ -165,12 +173,13 @@ button:focus-visible, a:focus-visible { outline: 4px solid #fff; outline-offset:
 @keyframes pulse { from { opacity: .7; transform: scale(.95); } }
 
 @media (max-height: 640px) {
-  #bubble { top: 24px; padding-block: 6px 8px; }
-  #bubble[data-wants='1'] { --icon: 44px; --size: 27px; }
-  #bubble[data-wants='2'] { --icon: 32px; --size: 22px; }
-  #bubble[data-wants='3'] { --icon: 25px; --size: 18px; }
-  #bubble[data-wants='4'] { --icon: 20px; --size: 16px; --gap: 2px; }
-  #bubble[data-wants='5'] { --icon: 17px; --size: 14px; --gap: 1px; }
+  .spot { padding-top: 21px; }
+  .street { --counter: 29px; }
+  .time { bottom: 7px; height: 14px; }
+  .person { flex-basis: 40%; min-height: 50px; }
+  [data-spots='3'] .bubble { --size: min(13.5px, 3.75vw); --icon: 21px; --gap: 4px; --quip: 13.5px; padding-block: 5px 6px; }
+  [data-spots='2'] .bubble { --size: min(17px, 4.6vw); --icon: min(27px, 7vw); --quip: 16px; padding-block: 6px 7px; }
+  [data-spots='1'] .bubble { --size: min(27px, 7.2vw); --icon: min(44px, 11vw); top: 26px; }
 }
 @media (prefers-reduced-motion: reduce) { .flap, .note, .stink, .fly, .glow, .customer { animation: none !important; } }
 

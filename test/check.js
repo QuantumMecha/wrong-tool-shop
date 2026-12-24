@@ -18,7 +18,7 @@ console.log(`${ITEMS.length} items.`, Object.keys(WANTS).map(t => `${t} ${ITEMS.
 const rows = {};
 for (let run = 0; run < 400; run++) {
   let shelf = [], recent = [];
-  for (let s = 0; s < 160; s++) {
+  for (let s = 0; s < 80; s++) {
     const d = difficulty(s);
     while (shelf.length < d.shelf || shelf.includes(null)) {
       const at = shelf.includes(null) ? shelf.indexOf(null) : shelf.length;
@@ -28,7 +28,7 @@ for (let run = 0; run < 400; run++) {
     const r = makeRequest(shelf, d);
     const right = shelf.filter(i => isWrongEnough(i, r.wants));
     if (!right.length) fail(`no right answer at ${s}`);
-    const key = Math.floor(s / 10) * 10, o = rows[key] ??= { n: 0, asks: 0, right: 0, one: 0, not: 0 };
+    const key = Math.floor(s / 5) * 5, o = rows[key] ??= { n: 0, asks: 0, right: 0, one: 0, not: 0 };
     o.n++; o.asks += r.wants.length; o.right += right.length; o.one += right.length === 1; o.not += r.wants.some(w => w.not);
     if (right.length) { const sold = right[0]; shelf[shelf.indexOf(sold)] = null; recent = [sold.id, ...recent].slice(0, 8); }
   }

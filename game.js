@@ -62,8 +62,8 @@ const showWords = html => { bubble.innerHTML = html; bubble.className = 'show'; 
 const wantText = w => w.text.replace(/\b(NOT|NO)\b/, '<b>$1</b>');
 
 const SKIES = [ // the day slowly turns to night as you sell
-  [0, '#a9dbe2', '#7fb7c1', '#7fb7c1'], [15, '#f5dfa0', '#d3b06c', '#d3b06c'], [30, '#f0aa8c', '#b86f69', '#ffe39a'],
-  [50, '#7d6f9f', '#4f4775', '#ffe39a'], [75, '#2e3a63', '#1b2445', '#ffe39a'],
+  [0, '#a9dbe2', '#7fb7c1', '#7fb7c1'], [7, '#f5dfa0', '#d3b06c', '#d3b06c'], [13, '#f0aa8c', '#b86f69', '#ffe39a'],
+  [20, '#7d6f9f', '#4f4775', '#ffe39a'], [32, '#2e3a63', '#1b2445', '#ffe39a'],
 ];
 function paintSky() {
   const [, sky, far, win] = SKIES.filter(s => s[0] <= g.sold).pop();
@@ -156,7 +156,7 @@ async function sell(i) {
   delete bubble.dataset.wants;
   showWords(`<p class="quip">${quipFor(item)}</p>`);
   // The chat gets shorter as the shop gets busier.
-  await wait(Math.max(620, 1150 - g.sold * 9));
+  await wait(Math.max(620, 1150 - g.sold * 20));
   await leave(fly);
   if (g === game) nextCustomer();
 }

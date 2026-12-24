@@ -107,7 +107,7 @@ const QUIPS = {
 
 /* ---------- WHEN CUSTOMERS START ASKING FOR EACH EXTRA ----------
    (number of sales) */
-const EXTRAS_START = { wheels: 5, noisy: 5, spiky: 8, eyes: 10, stripy: 12, fluffy: 14, glows: 16, wings: 18, smelly: 20, spring: 22 };
+const EXTRAS_START = { wheels: 2, noisy: 2, spiky: 3, eyes: 4, stripy: 5, fluffy: 6, glows: 7, wings: 8, smelly: 9, spring: 10 };
 
 /* ---------- HOW IT GETS HARDER ----------
    The game slides smoothly between these rows, so there are no levels.
@@ -121,14 +121,14 @@ const EXTRAS_START = { wheels: 5, noisy: 5, spiky: 8, eyes: 10, stripy: 12, fluf
    clear:   the oldest item is thrown out every this many sales
    fancy:   the most extras a new item can have                       */
 const HARDER = [
-  { sales: 0,   asks: 1,   secs: 9,   shelf: 6,  right: .75, riddles: 0,   nots: 0,   swaps: 0,  clear: 6, fancy: 1 },
-  { sales: 5,   asks: 1.4, secs: 8,   shelf: 6,  right: .6,  riddles: 0,   nots: 0,   swaps: 0,  clear: 5, fancy: 1 },
-  { sales: 12,  asks: 2,   secs: 7,   shelf: 9,  right: .5,  riddles: 0,   nots: 0,   swaps: 0,  clear: 4, fancy: 2 },
-  { sales: 25,  asks: 2.5, secs: 6,   shelf: 9,  right: .4,  riddles: .25, nots: 0,   swaps: 0,  clear: 3, fancy: 3 },
-  { sales: 35,  asks: 3,   secs: 5.2, shelf: 12, right: .32, riddles: .3,  nots: .25, swaps: 0,  clear: 3, fancy: 3 },
-  { sales: 60,  asks: 3.5, secs: 4.2, shelf: 12, right: .2,  riddles: .35, nots: .35, swaps: .4, clear: 2, fancy: 3 },
-  { sales: 90,  asks: 4.4, secs: 3.2, shelf: 12, right: .1,  riddles: .4,  nots: .45, swaps: .6, clear: 1, fancy: 3 },
-  { sales: 150, asks: 5,   secs: 2.2, shelf: 12, right: .08, riddles: .5,  nots: .5,  swaps: .8, clear: 1, fancy: 3 },
+  { sales: 0,   asks: 1,   secs: 7.5, shelf: 6,  right: .75, riddles: 0,   nots: 0,   swaps: 0,  clear: 6, fancy: 1 },
+  { sales: 3,   asks: 1.4, secs: 7,   shelf: 6,  right: .6,  riddles: 0,   nots: 0,   swaps: 0,  clear: 5, fancy: 1 },
+  { sales: 6,   asks: 2,   secs: 6.4, shelf: 9,  right: .5,  riddles: 0,   nots: 0,   swaps: 0,  clear: 4, fancy: 2 },
+  { sales: 11,  asks: 2.5, secs: 5.8, shelf: 9,  right: .4,  riddles: .25, nots: 0,   swaps: 0,  clear: 3, fancy: 3 },
+  { sales: 16,  asks: 3,   secs: 5.2, shelf: 12, right: .32, riddles: .3,  nots: .25, swaps: 0,  clear: 3, fancy: 3 },
+  { sales: 26,  asks: 3.5, secs: 4.2, shelf: 12, right: .2,  riddles: .35, nots: .35, swaps: .4, clear: 2, fancy: 3 },
+  { sales: 40,  asks: 4.4, secs: 3.2, shelf: 12, right: .1,  riddles: .4,  nots: .45, swaps: .6, clear: 1, fancy: 3 },
+  { sales: 65,  asks: 5,   secs: 2.2, shelf: 12, right: .08, riddles: .5,  nots: .5,  swaps: .8, clear: 1, fancy: 3 },
 ];
 
 const STRIKES_ALLOWED = 3;

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stock list: Wrong Tool Shop</title>
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body class="stock">
 <header>
@@ -18,9 +18,9 @@
   <section><h2>Silly things they say after buying</h2><p id="quips"></p></section>
   <section><h2>How it gets harder</h2><div class="scroll"><table id="harder"></table></div></section>
 </main>
-<script src="items.js?v=1"></script>
-<script src="rules.js?v=1"></script>
-<script src="art.js?v=1"></script>
+<script src="items.js?v=2"></script>
+<script src="rules.js?v=2"></script>
+<script src="art.js?v=2"></script>
 <script>
 const row = (cells, tag = 'td') => `<tr>${cells.map(c => `<${tag}>${c}</${tag}>`).join('')}</tr>`;
 const label = t => WANTS[t].say.replace(/^(with an?|with|that) /, '');

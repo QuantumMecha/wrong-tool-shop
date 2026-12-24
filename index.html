@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d2326">
+<meta name="description" content="Never sell customers what they ask for. A fast, silly shop game.">
+<title>Wrong Tool Shop</title>
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/bowlby-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div id="shop" data-phase="closed">
+  <header class="awning">
+    <div class="money" aria-label="Money earned">$<span id="money">0</span></div>
+    <button id="mute" aria-label="Turn sound off"></button>
+    <div class="strikes" id="strikes" role="img" aria-label="No mistakes yet"></div>
+  </header>
+
+  <section class="street" id="street">
+    <svg class="town" viewBox="0 0 480 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path class="far" d="M0 200 V110 H46 V82 H96 V120 H130 L158 92 L186 120 H214 V64 H262 V104 H318 V84 H366 V122 H400 L428 98 L456 122 H480 V200 Z"/>
+      <path class="win" d="M56 94h10v12h-10z M76 94h10v12h-10z M226 78h10v12h-10z M244 78h10v12h-10z M226 102h10v12h-10z M328 98h10v12h-10z M348 98h10v12h-10z M152 114h12v12h-12z M422 116h12v12h-12z"/>
+    </svg>
+    <div id="person"></div>
+    <div id="bubble" aria-live="assertive"></div>
+    <div id="stamp" aria-hidden="true"></div>
+    <div id="paid" aria-hidden="true"></div>
+  </section>
+
+  <div class="counter"><div id="time"><i></i></div></div>
+  <main class="shelf" id="shelf"></main>
+
+  <div class="sign" id="sign"></div>
+</div>
+<script src="items.js?v=1"></script>
+<script src="rules.js?v=1"></script>
+<script src="art.js?v=1"></script>
+<script src="sound.js?v=1"></script>
+<script src="game.js?v=1"></script>
+</body>
+</html>

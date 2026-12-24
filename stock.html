@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock list: Wrong Tool Shop</title>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body class="stock">
+<header>
+  <a href="index.html">Back to the shop</a>
+  <h1>Stock list</h1>
+  <p>Every item, every request, and how the game gets harder. To change anything, edit <code>items.js</code>.</p>
+</header>
+<main>
+  <section><h2>Items</h2><div id="items"></div></section>
+  <section><h2>What customers say</h2><div class="scroll"><table id="wants"></table></div></section>
+  <section><h2>Silly things they say after buying</h2><p id="quips"></p></section>
+  <section><h2>How it gets harder</h2><div class="scroll"><table id="harder"></table></div></section>
+</main>
+<script src="items.js?v=1"></script>
+<script src="rules.js?v=1"></script>
+<script src="art.js?v=1"></script>
+<script>
+const row = (cells, tag = 'td') => `<tr>${cells.map(c => `<${tag}>${c}</${tag}>`).join('')}</tr>`;
+const label = t => WANTS[t].say.replace(/^(with an?|with|that) /, '');
+document.getElementById('items').innerHTML = ITEMS.map(i => `<article><div class="pic">${drawItem(i)}</div><h3>${i.name}</h3><p class="traits">${[i.colour, i.shape, ...i.extras].map(label).join(', ')}</p><p>${i.uses.map(u => `“${u}”`).join('<br>')}</p></article>`).join('');
+document.getElementById('wants').innerHTML = row(['Plain', 'Backwards', 'Sneaky', 'First asked', 'Items with it'], 'th') + Object.entries(WANTS).map(([t, w]) => row([w.say, w.not, w.riddles.join('<br>'), EXTRAS_START[t] ? `${EXTRAS_START[t]} sales` : 'start', ITEMS.filter(i => has(i, t)).length])).join('');
+document.getElementById('quips').innerHTML = Object.values(QUIPS).flat().map(q => `“${q}”`).join(' &nbsp; ');
+const pc = x => Math.round(x * 100) + '%';
+document.getElementById('harder').innerHTML = row(['Sales', 'Things asked for', 'Seconds', 'Shelf', 'Right answers', 'Sneaky wording', 'NOT requests', 'Swaps mid-choice', 'Try it'], 'th') + HARDER.map(h => row([h.sales, h.asks, h.secs, h.shelf, 'about ' + Math.max(1, Math.round(h.shelf * h.right)), pc(h.riddles), pc(h.nots), pc(h.swaps), `<a href="index.html?sales=${h.sales}">Start here</a>`])).join('');
+</script>
+</body>
+</html>
